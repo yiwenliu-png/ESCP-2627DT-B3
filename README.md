@@ -5,17 +5,15 @@ ESCP Digital Transformation 2026/27 · Group B3
 
 > ⚠️ University prototype with **fictional data only**. TrackIt does not replace SAP, a WMS or any regulated record, and is not a validated GxP system. The SAP connection is **simulated** inside the app.
 
-## The problem
+## What TrackIt demonstrates
 
-In the internal warehouse we studied, shipment progress, sampling and issues are recorded partly on paper. Supervisors cannot quickly see what is stuck, and managers cannot measure efficiency. See [evidence.md](evidence.md).
+- **Record:** capture a shipment stage, simulate a scan, and report categorized issues.
+- **Monitor:** search and filter shipments, inspect waiting time, see congestion, open shipment history, and resolve issues with a follow-up note.
+- **Dashboard:** see activity, delays, open issues, stage waiting time, issue categories and a 7-day trend calculated from demo events.
+- **SAP simulation:** see Connected, Offline, Sending, Sent and Not sent states, then retry failed events when online.
+- **Mobile-first:** designed for the 390 × 844 presentation viewport with touch-friendly controls.
 
-## What TrackIt does
-
-- **Operators** record a shipment's stage (received → sampling → stored → picked → dispatched) or report an issue in a few taps.
-- **Supervisors** see waiting times, delayed shipments and open issues, and resolve issues.
-- **Supervisors** also see how full the inbound and outbound areas are (congestion).
-- **SAP integration:** shipments come from SAP, and every recorded activity and issue is sent to SAP with a visible sync status (simulated in this prototype).
-- **Managers** see time per stage, delays, common issue types, busy dock hours and a 7-day trend.
+All data is fictional and stored locally in the browser. There is no backend or external API.
 
 ## Documents
 
@@ -33,31 +31,39 @@ In the internal warehouse we studied, shipment progress, sampling and issues are
 
 ```bash
 git clone https://github.com/yiwenliu-png/ESCP-2627DT-B3.git
-cd ESCP-2627DT-B3/frontend
+cd ESCP-2627DT-B3/prototype
 npm install
 npm run dev
 ```
 
-Open **http://localhost:5173**. For the phone layout, open Chrome DevTools → Device toolbar → choose a phone such as **390 × 844**.
+Open **http://localhost:5173**. For mobile QA, use Chrome DevTools → Device toolbar → **390 × 844**.
 
-**Component Storybook:**
+**Tests:**
+
+```bash
+npm test
+npm run build
+```
+
+**Storybook:**
 
 ```bash
 npm run storybook
 ```
 
-Opens **http://localhost:6006**. Storybook setup is maintained by the team.
+Storybook setup is maintained by the team.
 
-## How to use it (2-minute demo)
+## 2-minute demo
 
-1. Role **Operator** → **Record** → **Scan shipment** → tap **Sample taken** → **Save**.
-2. Select **SHP-1042** → **Report issue** → *Damaged packaging* → **Submit**.
-3. Switch to **Supervisor** → **Monitor**: see delayed shipments and the new open issue.
-4. Open **SHP-1042** → add a note → **Mark as resolved**.
-5. Open **SAP integration**: switch on *Simulate SAP offline*, record an activity, show **Not sent**, switch offline off and press **Retry**.
-6. Switch to **Manager** → **Dashboard**: the numbers have updated.
+1. Keep the **Operator** role selected. On **Record**, select **SHP-1042**, choose **Sample taken**, and press **Save activity**.
+2. In the issue form, choose **Damaged packaging** and press **Report issue**.
+3. Switch to **Supervisor** and open **Monitor**. Use **Issues only** if needed, then open **SHP-1042**.
+4. In shipment detail, enter a short follow-up note and press **Mark as resolved**.
+5. Open **SAP**, switch on **Simulate SAP offline**, return to Record and save another activity. Open SAP again to show **Not sent · Retry**.
+6. Switch SAP back online and press **Retry**. The event changes to **Sending…** and then **Sent to SAP**.
+7. Switch to **Manager** and open **Dashboard**. The activity, issue and delay metrics are computed from the shared demo data.
 
-Use **Reset demo data** in the header menu to start again.
+Use **Reset demo data** in the header to restart the presentation.
 
 ## Live prototype
 
@@ -67,18 +73,14 @@ Use **Reset demo data** in the header menu to start again.
 
 ### Open it on a phone
 
-1. Open the live prototype link on your phone.
+1. Open the live prototype link in Safari or Chrome.
 2. Add it to your Home Screen if you want an app-like shortcut.
 3. Use the bottom navigation to try Record, Monitor, Dashboard and SAP.
 4. Use the fictional shipment **SHP-1042** for the presentation.
 
-## Tech stack
-
-React · TypeScript · Vite · React Router · Recharts · Storybook · Vitest. No backend, no external APIs. Data is stored in the browser's localStorage. See [architecture.md](architecture.md).
-
 ## Limitations
 
-Simulated scanning and roles (no login), fictional data, **simulated SAP connection** (no real system), and operational estimates only.
+Simulated scanning, roles and SAP integration; no login or backend; fictional data only; operational estimates are not validated metrics.
 
 ## Team
 
