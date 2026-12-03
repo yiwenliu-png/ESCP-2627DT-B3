@@ -101,10 +101,12 @@ function App() {
   const [resolveNote, setResolveNote] = useState("");
   const [period, setPeriod] = useState<"Today" | "7 days">("7 days");
   const [scanState, setScanState] = useState<"idle" | "scanning">("idle");
+  const roleHome: Record<Role, Tab> = { Operator: "Record", Supervisor: "Monitor", Manager: "Dashboard" };
 
   const current = data.find(s => s.id === selectedId) || data[0];
   useEffect(() => localStorage.setItem("trackit-functional-v3", JSON.stringify(data)), [data]);
   useEffect(() => { if (current) setSelectedStage(nextStage(latestStage(current))); }, [selectedId]);
+  useEffect(() => { setTab(roleHome[role]); }, [role]);
   useEffect(() => { const timer = window.setInterval(() => setData(xs => [...xs]), 60000); return () => window.clearInterval(timer); }, []);
   const flash = (text: string) => { setMessage(text); window.setTimeout(() => setMessage(""), 2800); };
   const updateShipment = (id: string, updater: (s: Shipment) => Shipment) => setData(xs => xs.map(s => s.id === id ? updater(s) : s));
@@ -173,7 +175,7 @@ function App() {
       <div className="brand"><b>TrackIt</b><small>Warehouse visibility</small></div>
       <span className="pill">Prototype · fictional data</span>
       <span className="role-label">{role}</span>
-      <select value={role} onChange={e => { const r = e.target.value as Role; setRole(r); setTab(r === "Operator" ? "Record" : r === "Supervisor" ? "Monitor" : "Dashboard"); }} aria-label="Current role">
+      <select value={role} onChange={e => setRole(e.currentTarget.value as Role)} aria-label="Current role">
         <option>Operator</option><option>Supervisor</option><option>Manager</option>
       </select>
       <button className="text-button" onClick={reset}>Reset</button>
