@@ -25,7 +25,7 @@ jobs:
         run: npm install --legacy-peer-deps
         working-directory: prototype
       - name: Build prototype
-        run: npm run build
+        run: npx vite build
         working-directory: prototype
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
