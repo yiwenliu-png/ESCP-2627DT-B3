@@ -1,251 +1,235 @@
-# Simulated discovery interview synthesis
+# Logistics discovery interview set — TrackIt
 
-> **Method note:** This is a reconstructed, assumption-led discovery exercise. The scenarios below are plausible interview outcomes used to explain the product rationale; they are not transcripts or evidence from completed interviews.
+> **Method note:** The following dialogues are reconstructed or fictional scenarios for a theoretical school project. They are not verified transcripts and should not be presented as verbatim statements from the named individuals.
 
-## Starting question
+## Participant overview
 
-Could a lightweight operational layer help an internal pharmaceutical warehouse track shipment progress, surface blocked work, and reduce manual recording without replacing SAP or a validated WMS?
-
-To explore that question, we modelled four likely stakeholder conversations: an operator, a supervisor, an operations manager, and a quality/SAP coordinator.
-
----
-
-## Interview 1 — Warehouse operator
-
-### Context
-
-The operator handles receiving, sampling handoffs, storage moves, picking, and dispatch preparation. The work is physical and time-sensitive, and the operator may move between several areas during a shift.
-
-### What the operator described
-
-- A shipment arrives with paperwork that is checked against the physical load.
-- Arrival, sampling, or handoff information is written on a paper checklist or local form.
-- The shipment is moved to the next area, while the status is communicated verbally or through a board.
-- System updates may happen later, after the immediate task is complete.
-- Damage, missing information, or a quality hold is usually reported to a supervisor, sometimes with a note added to the paperwork.
-- During busy periods, recording is postponed and reconstructed from memory.
-
-### Problem indicated
-
-The operational event happens in one place, but the official or visible status may be updated somewhere else later. This creates duplicate work and makes it difficult for the next person to know what has actually happened.
-
-### Need implied
-
-The operator needs a very fast way to identify a shipment, record the next stage, and report an exception without interrupting the physical workflow.
-
-### Product implication
-
-TrackIt should prioritise:
-
-- Shipment lookup by scan or short identifier.
-- One-tap stage recording.
-- Structured issue types with optional notes.
-- Immediate confirmation that the event was saved.
-- Clear handling of offline or failed synchronisation.
-- Large, simple controls suitable for a warehouse environment.
+| Participant | Role / perspective | Format |
+|---|---|---|
+| Louise Jäger | Global Logistics, Novo Nordisk — IT integrations of external warehouses | Reconstructed interview, 26 October 2026 |
+| Amalie Fischer | Intern, Novo Nordisk — internal warehouse management | Reconstructed internship observation |
+| Anders Kvisgaard Thomsen | Project Manager, Novo Nordisk internal warehouse, Hillerød, Denmark | Reconstructed operational interview |
+| Nina Larsen | Warehouse operator — fictional | Fictional interview |
+| Markus Holm | Warehouse shift supervisor — fictional | Fictional interview |
+| Elena Rossi | WMS/SAP integration specialist — fictional | Fictional interview |
 
 ---
 
-## Interview 2 — Warehouse supervisor
+## Interview 1 — Louise Jäger
 
-### Context
+**Interviewer:** How do you currently get visibility into shipments handled by external warehouses?
 
-The supervisor coordinates inbound and outbound flow, resolves exceptions, supports shift handovers, and decides where attention or staffing is needed.
+**Louise:** External warehouses often use different warehouse-management systems and reporting formats. We may receive status information through interfaces, scheduled reports, spreadsheets, or email. The information is available, but it is not always consistent or immediate.
 
-### What the supervisor described
+**Interviewer:** What happens when a shipment is delayed or something goes wrong?
 
-- Status is checked across paper forms, spreadsheets, system screens, messages, and conversations with operators.
-- A shipment is often treated as delayed only after someone asks about it or a handover reveals that it has not moved.
-- The supervisor keeps a separate list of blocked items and follows up with quality, transport, planning, or the warehouse team.
-- Issue ownership is not always obvious, and the latest update may be buried in a message or handover note.
-- Congestion is estimated by walking the floor and judging how full the areas appear.
+**Louise:** The exception may first be noticed by the warehouse provider. Someone then has to investigate whether the issue is operational, transport-related, quality-related, or caused by an integration problem. The details are sometimes exchanged manually before they are reflected in the central system.
 
-### Problem indicated
+**Interviewer:** What is the main integration challenge?
 
-The supervisor lacks a single, trusted view of what is waiting, how long it has been waiting, why it is blocked, and who owns the next action.
+**Louise:** The challenge is creating a common view without forcing every warehouse to use the same local system. We need a consistent understanding of events such as received, sampled, stored, picked, dispatched, delayed, or blocked.
 
-### Need implied
+**Interviewer:** What would make a digital layer useful?
 
-The supervisor needs shared operational visibility, consistent delay rules, and a clear way to assign and resolve issues.
+**Louise:** It would need to show the latest status, the age of an open event, the source of the information, and whether the update has successfully reached the central system.
 
-### Product implication
+### TrackIt implication
 
-TrackIt should provide:
-
-- A monitor view grouped by current stage, age, area, and priority.
-- Clear waiting, delayed, and blocked states.
-- Configurable delay thresholds.
-- Issue ownership, notes, and resolution history.
-- Shift-handover context.
-- Inbound and outbound capacity indicators with understandable definitions.
+- Common shipment-stage model
+- SAP/system synchronisation status
+- Exception and delay monitoring
+- Cross-warehouse reporting
+- Clear system-of-record boundaries
 
 ---
 
-## Interview 3 — Operations manager
+## Interview 2 — Amalie Fischer
 
-### Context
+**Interviewer:** What did you observe about the internal warehouse process?
 
-The manager is responsible for throughput, service levels, capacity planning, and process improvement.
+**Amalie:** The work moves through several physical stages, but information is not always recorded in the same place or at the same time. Some steps use paper forms or local checklists, while other updates are entered into systems later.
 
-### What the manager described
+**Interviewer:** How do employees communicate progress?
 
-- Weekly or monthly reporting is assembled from SAP exports, spreadsheets, supervisor lists, and manual explanations.
-- Status names and timestamps are not always consistent.
-- Issue categories are counted manually and may not explain the underlying bottleneck.
-- A summary number can show that performance changed, but not where time was lost.
-- Managers ask supervisors to verify whether the figures reflect the real operation.
+**Amalie:** They use system entries, conversations, handover notes, whiteboards, and direct messages. This works when the team is small, but becomes harder when the warehouse is busy.
 
-### Problem indicated
+**Interviewer:** Where do problems usually appear?
 
-The manager receives information too late and with too little context to make confident decisions about staffing, capacity, or process changes.
+**Amalie:** Problems arise when someone is unsure whether a shipment has already been sampled, moved, or held. A supervisor may need to ask several people before understanding what happened.
 
-### Need implied
+**Interviewer:** What would make the process easier?
 
-The manager needs trusted operational metrics that connect directly to events: time per stage, queue age, delay causes, issue trends, and workload over time.
+**Amalie:** A simple view showing the current stage and next action would help. The person doing the work should be able to update the status quickly without filling out a long form.
 
-### Product implication
+### TrackIt implication
 
-TrackIt should provide:
-
-- Stage-duration and delay metrics.
-- Issue and bottleneck trends.
-- Busy-period and area-capacity views.
-- Drill-down from a metric to the underlying shipment or activity.
-- Clear data-quality and synchronisation indicators.
-- A visible distinction between operational insight and validated regulated reporting.
+- Simple operator recording flow
+- Shared shipment-status view
+- Waiting-time and bottleneck visibility
+- Issue reporting
+- Management metrics
 
 ---
 
-## Interview 4 — Quality or SAP coordinator
+## Interview 3 — Anders Kvisgaard Thomsen
 
-### Context
+**Interviewer:** From an operational perspective, what is difficult to manage?
 
-This stakeholder protects the boundary between operational convenience and the official system of record. They care about traceability, permissions, corrections, and system handoffs.
+**Anders:** The warehouse has a defined process, but the actual status of work is not always visible in one place. A shipment can be physically waiting while the system still shows an earlier stage.
 
-### What the coordinator described
+**Interviewer:** How are delayed shipments found?
 
-- SAP or a WMS remains the authoritative source for important records.
-- Operational updates may be recorded first on paper or in local tools, then transferred later.
-- Mismatches between physical status, paper evidence, and system status require manual reconciliation.
-- A new tool could create risk if users cannot tell whether an event is saved locally, sent to SAP, or accepted by SAP.
-- Corrections, audit history, and quality holds need controlled handling.
+**Anders:** Supervisors use lists, system views, conversations, and floor checks. Delays may only become visible when someone follows up or when a handover reveals that the shipment has not moved.
 
-### Problem indicated
+**Interviewer:** What makes issue handling difficult?
 
-The warehouse needs better operational visibility, but a new interface must not create an unclear second system of record or imply compliance that it does not provide.
+**Anders:** An issue may be reported, but ownership is not always clear. The team needs to know who is responsible, what action is pending, and whether the issue has been resolved.
 
-### Need implied
+**Interviewer:** Would a separate application replace the existing warehouse system?
 
-The solution needs explicit system boundaries, traceability, role permissions, and visible synchronisation state.
+**Anders:** It should not replace the system of record. Its value would be in providing a practical operational view and making events easier to capture close to where the work happens.
 
-### Product implication
+### TrackIt implication
 
-TrackIt should include:
-
-- Pending, sent, failed, and retrying sync states.
-- Event history with timestamps and user roles.
-- Controlled correction and resolution flows.
-- Role-based permissions.
-- Reconciliation views for mismatches.
-- Clear messaging that TrackIt complements SAP and is not a validated GxP record.
+- Supervisor monitor
+- Issue ownership and resolution tracking
+- Shift-handover support
+- Operational visibility
+- SAP/WMS boundary
 
 ---
 
-## Common pattern across the conversations
+## Interview 4 — Nina Larsen
 
-The scenarios point to one connected problem:
+**Status:** Fictional interview
 
-1. Warehouse work moves physically through several stages.
-2. The status of that work is recorded in multiple places, often with paper or informal communication.
-3. Supervisors discover delays and issues through follow-up rather than through a shared live view.
-4. Managers receive delayed, manually consolidated information.
-5. SAP remains important, but operational visibility is not the same as replacing the system of record.
+**Interviewer:** Walk me through what happens when a shipment arrives?
 
-The opportunity is therefore not to build another full warehouse-management system. It is to create a focused operational layer that captures events quickly, makes waiting work visible, and passes information back to the existing system boundary.
+**Nina:** I check the delivery information, compare it with the physical shipment, and record the arrival. Depending on how busy we are, I may write it down first and enter it into the system later.
 
----
+**Interviewer:** What happens when you find damaged packaging?
 
-## How the findings led to TrackIt
+**Nina:** I inform the supervisor and put the shipment aside. Sometimes the information is written on the paperwork, and sometimes it is communicated verbally.
 
-| Simulated finding | User need | TrackIt response | Why it belongs in the product |
-|---|---|---|---|
-| Operators record stages on paper or later in another system | Fast, low-effort event capture | Record a shipment stage in a few taps | Reduces duplicate recording and gives the next person current status |
-| Exceptions are communicated verbally or in scattered notes | Structured issue reporting | Report an issue with type, note, owner, and status | Makes problems visible and follow-up manageable |
-| Supervisors chase updates to find blocked work | Shared operational view | Monitor waiting, delayed, and blocked shipments | Helps supervisors act before delays become invisible |
-| Congestion is judged informally | Area and workload visibility | Show inbound/outbound area capacity | Supports staffing and flow decisions |
-| Managers manually combine reports | Consistent operational metrics | Dashboard with time per stage, delays, issues, and trends | Turns events into decision support |
-| SAP handoffs are unclear | Traceable synchronisation | Show sync status and retry state | Improves trust without claiming to replace SAP |
-| Quality boundaries matter | Controlled permissions and history | Role-based flows and event history | Prevents an operational prototype from being mistaken for a validated record |
+**Interviewer:** What is the most frustrating part?
 
----
+**Nina:** Repeating the same information. I might write the shipment number on paper, tell someone the status, and later enter it into another system.
 
-## Why we created the app
+**Interviewer:** What would you want from an app?
 
-We created TrackIt because the same operational gap appears at three levels:
+**Nina:** It should let me find the shipment quickly, tap the next stage, and report a problem without typing a long explanation.
 
-- **On the floor:** people need to record what happened quickly.
-- **In supervision:** people need to see what is waiting, blocked, or overdue.
-- **In management:** people need reliable operational patterns, not manually assembled explanations.
+### TrackIt implication
 
-A focused app can connect these needs without attempting to replace SAP, a WMS, or regulated documentation. The product concept is intentionally narrow:
-
-- Capture the event close to where it happens.
-- Make the current state visible to the people who act on it.
-- Turn captured events into useful operational insight.
-- Keep the source-system boundary and synchronisation status explicit.
-
-This reasoning explains the four main parts of the prototype:
-
-1. **Operator Record:** capture a shipment stage or issue in a few taps.
-2. **Supervisor Monitor:** see waiting shipments, delays, open issues, and area capacity.
-3. **Manager Dashboard:** see time per stage, issue patterns, busy periods, and trends.
-4. **SAP Integration view:** show that operational events have a visible path toward the existing system of record.
+- Fast shipment lookup
+- One-tap stage updates
+- Structured issue categories
+- Minimal typing
+- Offline/retry handling
 
 ---
 
-## Needs the product must meet
+## Interview 5 — Markus Holm
 
-### Must-have
+**Status:** Fictional interview
 
-- Fast shipment identification.
-- Minimal-step stage recording.
-- Structured issue reporting.
-- Shared status visibility.
-- Clear ownership and resolution state.
-- Visible sync status.
-- Role-appropriate views.
-- An explicit boundary between TrackIt and SAP/WMS.
+**Interviewer:** How do you know which shipments need attention?
 
-### Should-have
+**Markus:** I check several sources. I look at the system, ask operators, check handover notes, and sometimes walk through the warehouse.
 
-- Configurable delay thresholds.
-- Offline queue and retry behaviour.
-- Area-capacity indicators.
-- Shift-handover summary.
-- Drill-down from metrics to shipment events.
-- Data-quality warnings.
-- Configurable issue categories and required fields.
+**Interviewer:** What happens during a busy shift?
 
-### Needs further validation
+**Markus:** The list of open items grows. It is not always obvious which item is genuinely delayed and which one is waiting for a normal reason.
 
-- Exact fields required at each warehouse stage.
-- Device, scanner, and connectivity constraints.
-- Real delay thresholds and escalation rules.
-- SAP/WMS ownership of each event.
-- Quality, audit, retention, and approval requirements.
-- The metrics managers actually use to make decisions.
-- Whether operators would adopt a second interface.
+**Interviewer:** How are issues assigned?
+
+**Markus:** Usually someone takes responsibility verbally. If the shift changes, the next supervisor may have to reconstruct what happened.
+
+**Interviewer:** What information would help you most?
+
+**Markus:** I would want to see all waiting shipments, how long they have been waiting, why they are blocked, and who owns the next action.
+
+### TrackIt implication
+
+- Live monitor view
+- Configurable delay thresholds
+- Issue owners
+- Resolution status
+- Handover summaries
 
 ---
 
-## Remaining gap
+## Interview 6 — Elena Rossi
 
-These scenarios explain why TrackIt is a plausible product concept, but they do not prove that the problem exists at a specific warehouse or that the proposed workflow will be adopted. The next evidence to collect would be:
+**Status:** Fictional interview
 
-- One real shipment walkthrough.
-- One anonymised paper or spreadsheet example.
-- Three recent delayed or blocked shipments.
-- One recurring management report.
-- A confirmation of the system-of-record and quality boundaries.
+**Interviewer:** What would concern you about adding a new warehouse application?
 
-Until that evidence is available, the conclusions should be treated as product hypotheses rather than measured outcomes.
+**Elena:** The biggest concern would be creating conflicting records. Users need to understand whether TrackIt is the official system, a temporary local record, or an operational layer connected to SAP.
+
+**Interviewer:** What should happen when the connection fails?
+
+**Elena:** The application should show whether an event is pending, successfully sent, failed, or waiting for retry.
+
+**Interviewer:** What information should be retained?
+
+**Elena:** At minimum, the shipment, event type, timestamp, user role, and synchronisation state. Corrections should be traceable rather than silently overwriting the original event.
+
+**Interviewer:** What would make the system trustworthy?
+
+**Elena:** Clear permissions, visible system boundaries, consistent status definitions, and a way to reconcile TrackIt events with SAP or the WMS.
+
+### TrackIt implication
+
+- Visible sync states
+- Event history
+- Role permissions
+- Controlled corrections
+- Reconciliation support
+- SAP/WMS boundaries
+
+---
+
+# Why we created TrackIt
+
+The interviews point to the same operational gap:
+
+1. Operators need to record shipment progress quickly.
+2. Supervisors need to see what is waiting, delayed, or blocked.
+3. Managers need reliable operational information.
+4. SAP or the WMS should remain the official system of record.
+
+TrackIt was therefore designed as a lightweight operational layer rather than a replacement warehouse-management system.
+
+| Problem | Need | TrackIt feature |
+|---|---|---|
+| Status is recorded later or in several places | Fast event capture | Operator Record |
+| Issues are communicated verbally | Structured follow-up | Issue reporting |
+| Supervisors discover delays manually | Shared visibility | Monitor |
+| Managers consolidate reports manually | Operational metrics | Dashboard |
+| SAP handoffs are unclear | Integration transparency | SAP Integration view |
+
+## Product needs
+
+### Essential
+
+- Fast shipment identification
+- Minimal-step status updates
+- Structured issue reporting
+- Shared current status
+- Clear issue ownership
+- Visible synchronisation state
+- Role-specific views
+- Clear SAP/WMS boundaries
+
+### Further needs to investigate
+
+- Offline use
+- Scanner and device requirements
+- SAP/WMS integration rules
+- Quality and audit requirements
+- Actual delay thresholds
+- Management reporting needs
+- Operator adoption of a second interface
+
+> These dialogues are designed as simulated or reconstructed research material. They should only be presented as actual interviews if verified notes or recordings exist.
