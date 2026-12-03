@@ -203,7 +203,7 @@ function Record(p: RecordProps) {
     <section className="card">
       <label>Shipment<select value={p.selectedId} onChange={e => p.setSelectedId(e.target.value)}>{p.data.map(s => <option key={s.id}>{s.id}</option>)}</select></label>
       <div className="shipment-hero"><div className="shipment-icon">{icons[currentStage]}</div><div><b>{p.current.id}</b><span>{p.current.product} {p.current.temperature && <label className="cold-badge">🌡 {p.current.temperature}</label>}</span><em>{currentStage} · waiting {waitingHours(p.current).toFixed(1)} h</em></div></div>
-      <button className="secondary scan-button" onClick={p.scan}>{p.scanState === "scanning" ? "⟳ Scanning…" : "▣ Simulate scan shipment"}</button>
+      <button className={"secondary scan-button " + (p.scanState === "scanning" ? "is-scanning" : "")} onClick={p.scan}>{p.scanState === "scanning" ? "⟳ Scanning…" : "▣ Simulate scan shipment"}</button>
       <h3>Choose next stage</h3><div className="progress">{stages.map(s => <i className={stages.indexOf(s) <= stages.indexOf(currentStage) ? "done" : ""} key={s} />)}</div>
       <div className="stages">{stages.map(s => <button key={s} className={s === p.selectedStage ? "chosen" : ""} onClick={() => p.setSelectedStage(s)} disabled={currentStage === "Dispatched"}><span>{icons[s]}</span>{s}{s === nextStage(currentStage) && <small>Suggested next</small>}</button>)}</div>
       <button className="primary" onClick={p.save}>Save activity</button>
