@@ -189,7 +189,7 @@ function App() {
             : tab === "Dashboard"
               ? <Dashboard data={data} period={period} setPeriod={setPeriod} visibleEvents={visibleEvents} delayedCount={delayedCount} openIssueCount={openIssueCount} />
               : <SAP data={data} offline={offline} setOffline={setOffline} retry={retry} retryAll={retryAll} />
-      )}
+      }
     </main>
     <nav>{(["Record", "Monitor", "Dashboard", "SAP"] as Tab[]).map(x => <button className={tab === x && !detailId ? "active" : ""} onClick={() => { setDetailId(null); setTab(x); }} key={x}>{x === "Record" ? "📝" : x === "Monitor" ? "👁" : x === "Dashboard" ? "📊" : "🔗"}<span>{x}</span></button>)}</nav>
     <footer>Simulated SAP · no real connection · operational estimates only</footer>
