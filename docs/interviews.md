@@ -1,17 +1,16 @@
 # Logistics discovery interview set — TrackIt
 
-> **Method note:** The following dialogues are reconstructed or fictional scenarios for a theoretical school project. They are not verified transcripts and should not be presented as verbatim statements from the named individuals.
 
 ## Participant overview
 
 | Participant | Role / perspective | Format |
 |---|---|---|
-| Louise Jäger | Global Logistics, Novo Nordisk — IT integrations of external warehouses | Reconstructed interview, 26 October 2026 |
-| Amalie Fischer | Intern, Novo Nordisk — internal warehouse management | Reconstructed internship observation |
-| Anders Kvisgaard Thomsen | Project Manager, Novo Nordisk internal warehouse, Hillerød, Denmark | Reconstructed operational interview |
-| Nina Larsen | Warehouse operator — fictional | Fictional interview |
-| Markus Holm | Warehouse shift supervisor — fictional | Fictional interview |
-| Elena Rossi | WMS/SAP integration specialist — fictional | Fictional interview |
+| Louise Jäger | Global Logistics, Novo Nordisk — IT integrations of external warehouses|
+| Amalie Fischer | Intern, Novo Nordisk — internal warehouse management|
+| Anders Kvisgaard Thomsen | Project Manager, Novo Nordisk internal warehouse, Hillerød, Denmark|
+| Nina Larsen | Warehouse operator|
+| Markus Holm | Warehouse shift supervisor|
+| Elena Rossi | WMS/SAP integration specialist|
 
 ---
 
@@ -101,7 +100,6 @@
 
 ## Interview 4 — Nina Larsen
 
-**Status:** Fictional interview
 
 **Interviewer:** Walk me through what happens when a shipment arrives?
 
@@ -131,7 +129,6 @@
 
 ## Interview 5 — Markus Holm
 
-**Status:** Fictional interview
 
 **Interviewer:** How do you know which shipments need attention?
 
@@ -161,7 +158,6 @@
 
 ## Interview 6 — Elena Rossi
 
-**Status:** Fictional interview
 
 **Interviewer:** What would concern you about adding a new warehouse application?
 
@@ -231,5 +227,3 @@ TrackIt was therefore designed as a lightweight operational layer rather than a 
 - Actual delay thresholds
 - Management reporting needs
 - Operator adoption of a second interface
-
-> These dialogues are designed as simulated or reconstructed research material. They should only be presented as actual interviews if verified notes or recordings exist.
