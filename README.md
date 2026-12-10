@@ -24,7 +24,6 @@ The role selector changes the default workspace for the presentation. It is not 
 | [product.md](product.md) | Product requirements: strategy, scope (user stories and functional requirements), structure and skeleton |
 | [design.md](design.md) | Current visual system, layout and interaction rules |
 | [architecture.md](architecture.md) | Implemented technology stack and data model |
-| [PROMPTS.md](PROMPTS.md) | Agentic coding prompts and project history |
 
 ## Run locally
 
