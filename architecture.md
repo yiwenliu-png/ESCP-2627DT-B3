@@ -42,7 +42,6 @@ ESCP-2627DT-B3/
 ├── .github/workflows/
 │   └── deploy-trackit.yml
 ├── assets/
-├── frontend/                 # older/unused version retained in the repository
 ├── prototype/
 │   ├── src/
 │   │   ├── main.tsx          # current app, data model, logic and screens
@@ -61,7 +60,7 @@ ESCP-2627DT-B3/
 └── architecture.md
 ```
 
-The current implementation is intentionally compact. The older `frontend/` folder is not used by the Pages workflow.
+The current implementation is intentionally compact. 
 
 ## 4. Data model
 
