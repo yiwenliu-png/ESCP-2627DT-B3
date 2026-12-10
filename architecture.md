@@ -30,7 +30,7 @@ The GitHub Pages workflow builds `prototype/` and publishes the Vite output.
 | Charts | CSS bar charts |
 | Icons | Emoji/text symbols |
 | Tests | Vitest script is configured |
-| Component catalogue | Storybook packages/script are present, but the app is not a full component catalogue |
+| Component catalogue | Storybook with 20 stories for 5 interface elements (see `design.md`, section 9) |
 | Hosting | GitHub Pages |
 
 The current app does not use React Router, Context/useReducer, Recharts, lucide-react, a separate SAP adapter or `@fontsource/inter`.
