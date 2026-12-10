@@ -42,7 +42,6 @@ ESCP-2627DT-B3/
 ├── .github/workflows/
 │   └── deploy-trackit.yml
 ├── assets/
-├── docs/
 ├── frontend/                 # older/unused version retained in the repository
 ├── prototype/
 │   ├── src/
