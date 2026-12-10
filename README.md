@@ -21,7 +21,7 @@ The role selector changes the default workspace for the presentation. It is not 
 | File | Contents |
 |------|----------|
 | [evidence.md](evidence.md) | User research, evidence-to-feature rationale and interview material |
-| [product.md](product.md) | Current strategy, prototype scope and functional requirements |
+| [product.md](product.md) | Product requirements: strategy, scope (user stories and functional requirements), structure and skeleton |
 | [design.md](design.md) | Current visual system, layout and interaction rules |
 | [architecture.md](architecture.md) | Implemented technology stack and data model |
 | [PROMPTS.md](PROMPTS.md) | Agentic coding prompts and project history |
