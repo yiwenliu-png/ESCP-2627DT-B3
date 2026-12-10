@@ -10,7 +10,7 @@
 | Timing and capacity planning matter | 7-day activity trend and average waiting hours by stage | Dashboard shows activity per day and which stage has the longest average wait |
 | SAP remains the system of record | Simulated SAP page | Sending → Sent or Not sent → Retry |
 
-All evidence is preliminary and must remain linked to anonymised interviews in evidence.md. Do not present prototype values as measured real-world outcomes.
+All evidence is preliminary and based on the six interviews documented below. Do not present prototype values as measured real-world outcomes.
 
 ---
 
