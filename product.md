@@ -36,69 +36,89 @@ The role selector changes the view for the presentation. It is not authenticatio
 
 ### 2.1 In scope
 
-- Eight fictional shipments: **SHP-1040** to **SHP-1047**
-- Shipment stages: Received, Awaiting sampling, Sample taken, Stored, Picked and Dispatched
-- Suggested next stage and confirmation warnings for skipped, backward or repeated stages
-- Waiting time calculated from the latest stage event
-- Delayed status after more than four hours, except for Dispatched shipments
-- Inbound, Storage and Outbound area fill estimates
-- Issue categories: Damaged packaging, Missing/unreadable label, Temperature concern, Documentation mismatch and Other
-- Multiple issues per shipment, with open/resolved state derived from issue and resolution events
-- Shipment history timeline and required follow-up note when resolving an issue
-- Monitor search, stage filter, Delayed only and Issues only filters
-- Simulated scan with a short scanning state
-- Simulated SAP offline mode, sending, sent and failed/retry states
-- Dashboard metrics and CSS bar charts derived from local event data
-- Browser localStorage persistence and Reset control
-- Responsive mobile-first layout and lightweight interaction animations
+The scope is the implemented React/Vite prototype in \`prototype/\`. It demonstrates a fictional warehouse workflow through four workspaces and three presentation roles.
+
+- Eight fictional shipments, \`SHP-1040\` to \`SHP-1047\`, with fictional product metadata and optional temperature labels; \`SHP-1042\` is the presentation example.
+- Three presentation roles: Operator, Supervisor and Manager. The selector changes the default workspace; it is not authentication or access control.
+- Four workspaces: Record, Monitor, Dashboard and SAP.
+- Six shipment stages: Received, Awaiting sampling, Sample taken, Stored, Picked and Dispatched.
+- A suggested next stage with confirmation warnings when the user repeats a stage, skips a stage or moves backward; Dispatched shipments are terminal.
+- Waiting time derived from the latest stage event and a Delayed state after more than four hours, except for Dispatched shipments.
+- Area mapping and fictional fill estimates for Inbound, Storage and Outbound zones. The prototype uses capacities of 12, 12 and 10 and labels zones Normal, Nearly full or Congested.
+- Issue categories: Damaged packaging, Missing/unreadable label, Temperature concern, Documentation mismatch and Other.
+- Multiple issues per shipment, with open issues derived from issue events that do not yet have a matching resolution event.
+- Shipment detail with current stage, waiting time, issue list, synchronisation labels and an event timeline.
+- Issue resolution with a required follow-up note.
+- Monitor search by shipment or product, stage filtering, Delayed only and Issues only filters.
+- Simulated QR scan with a short scanning state that identifies \`SHP-1042\`.
+- Simulated SAP connection with Connected/Offline state, Sending, Sent to SAP and Not sent · Retry states, counts and a retry-all action.
+- Manager Dashboard with Today/7 days selection, stage waiting-time charts, issue-category charts, a seven-day activity trend and a rule-based longest-wait insight.
+- Browser \`localStorage\` persistence under \`trackit-functional-v3\`, plus Reset to restore the fictional seed data.
+- Responsive mobile-first layout, CSS bar charts and lightweight interaction feedback.
 
 ### 2.2 Out of scope
 
-- Real SAP, WMS or API integration
-- Real authentication, authorisation or company single sign-on
-- Real shipment, product, patient, batch or quality data
-- Official GMP/GDP records, release decisions or inventory updates
-- Backend, database, multi-user synchronisation or audit trail
-- Production security, compliance validation or operational deployment
-- Real barcode/camera scanning
-- Advanced charting or validated KPI calculations
+- Real SAP, WMS, QR/barcode camera scanning or other API integration.
+- Real authentication, authorisation, company single sign-on or enforced role permissions.
+- Real shipment, product, patient, batch, inventory or quality data.
+- Official GMP/GDP records, release decisions, validated sampling records or inventory updates.
+- Backend services, database storage, multi-user synchronisation, server-side audit trail or notifications.
+- Production security, compliance validation, deployment or operational support.
+- Advanced charting, exports or validated KPI calculations.
+- Any claim that the prototype improves real warehouse performance.
 
 ## 3. Functional requirements
 
-### F1 — Record a stage
+### F1 — Role and workspace navigation
 
-The operator can select a fictional shipment, choose a stage and save an event. The app suggests the next stage. Skipping, going backwards or recording the same stage displays a confirmation warning. A Dispatched shipment cannot receive another stage event.
+The header role selector supports Operator, Supervisor and Manager. Selecting a role opens its presentation workspace: Record, Monitor or Dashboard. The role selector is a demo control and does not authenticate a user or enforce permissions. All four workspaces remain available through the bottom navigation.
 
-### F2 — Calculate operational status
+### F2 — Record a shipment stage
 
-The app derives the current stage from the latest stage event. Waiting time is the current time minus the latest stage event time. A shipment is delayed when waiting time is greater than four hours and its stage is not Dispatched.
+The Operator can select a fictional shipment, choose a stage and save a stage event. The app preselects the next stage after a shipment is selected. Repeating the current stage or choosing a non-sequential stage requires confirmation. A Dispatched shipment cannot receive another stage event. The simulated scan briefly shows a scanning state and selects \`SHP-1042\`.
 
-### F3 — Report issues
+When SAP simulation is online, the new event starts as Sending and becomes Sent to SAP after approximately one second. When offline, it is saved locally with a Not sent · Retry state.
 
-The operator can select an issue category and optional description. The Other category requires a description. A new issue is added to the shipment and does not overwrite previous issues.
+### F3 — Derive operational status
 
-### F4 — Monitor shipments
+The app derives the current stage from the latest stage event. Waiting time is calculated from that event until the current time. A shipment is Delayed when waiting time is greater than four hours and the current stage is not Dispatched.
 
-The Supervisor view supports search, stage filtering, Delayed only and Issues only. A matching shipment can be opened in detail. The detail view contains current stage, waiting time, issue list, history timeline and sync labels. Resolving an issue requires a follow-up note.
+The current stage also determines the displayed area: Received, Awaiting sampling and Sample taken map to Inbound; Stored maps to Storage; Picked and Dispatched map to Outbound.
 
-### F5 — Dashboard
+### F4 — Report and resolve issues
 
-The Manager view displays activity count, delayed count, open issues and shipment count. It includes a Today/7 days selector, stage waiting-time bars, issue-category bars, a seven-day activity trend and a rule-based insight. Values are calculated from fictional local events.
+The Operator can add an issue to the selected shipment using one of five categories and an optional description. Other requires a description. New issues are appended and do not overwrite existing events.
 
-### F6 — Simulated SAP
+The Supervisor can resolve an open issue by adding a follow-up note. An issue is considered open until a matching resolution event exists. Issue and resolution events also carry the current role and SAP synchronisation state.
 
-The SAP view shows Connected/Offline state, sent/sending/failed counts and an outbox. When offline, new events are failed and Retry does not mark them as sent. When online, Retry changes a failed event to Sending and then Sent after approximately one second.
+### F5 — Monitor shipment flow
 
-### F7 — Persistence
+The Monitor workspace displays delay and open-issue counts, inbound/outbound fill metrics and zone cards for Inbound, Storage and Outbound. It supports search by shipment or product, stage filtering, Delayed only and Issues only filters.
 
-The current demo state is saved in localStorage under `trackit-functional-v3`. Reset restores the seed data and clears the saved demo state.
+A matching shipment opens in detail with current stage, waiting time, issue status, event history and synchronisation labels. The Supervisor can resolve an open issue from this detail view with a required note.
+
+### F6 — Dashboard analytics
+
+The Dashboard calculates fictional operational estimates from the local event data. It supports Today and 7 days periods and displays stage waiting-time averages, issue counts by category, a seven-day activity trend and an insight identifying the stage with the longest average wait.
+
+The charts are lightweight CSS bars. The values are illustrative prototype metrics, not validated KPI calculations.
+
+### F7 — Simulated SAP
+
+The SAP workspace shows Connected or Offline state, imported shipment count, Sent count, Sending count and Not sent count. Offline mode causes newly created stage, issue and resolution events to remain failed and Not sent · Retry. Retry is blocked while offline.
+
+When connected, retry changes a failed event to Sending and then Sent after approximately one second. No request is sent to SAP or any external service.
+
+### F8 — Persistence and reset
+
+The current shipment and event state is saved in browser \`localStorage\` under \`trackit-functional-v3\`. Reset restores the original fictional seed data, removes the saved state and returns the selected shipment to \`SHP-1042\`.
 
 ## 4. Presentation acceptance path
 
 The README is the source for the two-minute demo. The acceptance path is:
 
-`SHP-1042 → Sample taken → report issue → Supervisor Monitor → resolve with note → SAP offline → Not sent · Retry → online → Sent to SAP → Manager Dashboard updates`
+\`Operator → Record → simulate scan or select SHP-1042 → Sample taken → Save activity → report an issue → Supervisor → Monitor → open SHP-1042 → resolve with note → SAP offline → save another event → Not sent · Retry → reconnect → Retry → Sent to SAP → Manager Dashboard updates\`
 
 ## 5. Product limitations
 
-The prototype intentionally communicates its limits: fictional data, local-only state, simulated SAP, simulated roles and operational estimates. Any real product would require user research, security architecture, validated interfaces and Quality/IT review.
+The prototype intentionally communicates its limits: fictional data, local-only state, simulated SAP, simulated roles, simulated scanning and operational estimates. Any real product would require user research, security architecture, validated interfaces, integration design and Quality/IT review.
