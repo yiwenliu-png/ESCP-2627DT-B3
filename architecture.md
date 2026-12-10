@@ -48,7 +48,7 @@ ESCP-2627DT-B3/
 │   │   ├── main.tsx          # current app, data model, logic and screens
 │   │   ├── styles.css        # current visual system and animations
 │   │   ├── logic.test.ts     # lightweight tests
-│   │   ├── StatusBadge.stories.tsx
+│   │   ├── *.stories.tsx     # Storybook stories: StatusBadge, MetricCard, ZoneCard, StageTile, Buttons
 │   │   └── vite-env.d.ts
 │   ├── package.json
 │   ├── index.html
