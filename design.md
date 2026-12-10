@@ -108,4 +108,20 @@ Use explicit labels:
 
 ## 8. Known design-system boundaries
 
-The current prototype does not yet implement the older plan for `src/styles/tokens.css`, lucide-react icons, a full Storybook catalogue, or a desktop sidebar. Those are future improvements, not current acceptance criteria.
+The current prototype does not yet implement the older plan for `src/styles/tokens.css`, lucide-react icons or a desktop sidebar. Those are future improvements, not current acceptance criteria.
+
+## 9. Storybook
+
+Storybook documents the main TrackIt interface elements. Start it from `prototype/` with `npm run storybook` and open http://localhost:6006.
+
+Each story reproduces the markup and CSS classes used in `prototype/src/main.tsx` and imports `styles.css`, so it looks the same as the app.
+
+| Component | Stories | Used on |
+|---|---|---|
+| TrackIt/StatusBadge | Delayed, Issue, Sending…, Sent to SAP, Not sent · Retry | Monitor rows, SAP outbox |
+| TrackIt/MetricCard | Delayed after 4 h, Open issues, Inbound fill, Activities · 7 days | Monitor, Dashboard, Shipment detail |
+| TrackIt/ZoneCard | Normal, Nearly full, Congested | Monitor |
+| TrackIt/StageTile | Default, Suggested and chosen, Disabled after dispatch | Record |
+| TrackIt/Buttons | Primary (Operator, Supervisor), Secondary, Issue chip, Issue chip selected | Record, Shipment detail |
+
+Controls let you switch the role accent (blue, teal, pink) and the badge or button variant.
