@@ -288,4 +288,38 @@ Each screen starts with a small coloured label, a title and one line of explanat
 
 **S2 — Monitor** ("Supervisor workspace" · "Monitor shipments")
 1. Four metric cards: Delayed after 4 h, Open issues, Inbound fill, Outbound fill
-2. Three zone cards with fill bar and label: Inbound, Storage,
+2. Three zone cards with fill bar and label: Inbound, Storage, Outbound
+3. Search field, stage filter, "Delayed only" and "Issues only" checkboxes
+4. Shipment list: each row shows stage icon, ID, product, temperature badge, stage progress, current stage and waiting time, and badges (Delayed, Issue, SAP sync state)
+
+**S3 — Shipment detail** (opened from S2)
+1. "← Back to Monitor", shipment ID, product and temperature
+2. Three metric cards: Current stage, Waiting time, Open issues
+3. "Activity history" timeline, newest first: event name, date and time · role · sync state, description or note
+4. "Issues": each issue with category, Open or Resolved, description; open issues have a note field and "Mark as resolved"
+
+**S4 — Dashboard** ("Manager workspace" · "Operations dashboard")
+1. Today / 7 days toggle
+2. Four metric cards: Activities (period), Delayed after 4 h, Open issues, Shipments
+3. Three bar charts: 7-day activity trend, Average waiting hours by stage, Issues by category
+4. Insight box, then the fictional-data footnote
+
+**S5 — SAP** ("Integration monitor" · "Simulated SAP")
+1. Connection card: Connected or Offline, "Simulate SAP offline" switch, metric cards (Imported shipments, Sent, Sending, Not sent), "Retry all failed events"
+2. "Outbox": one row per event with shipment ID, event and time, sync badge, and "Retry" for failed events
+
+### 4.3 Information design
+
+- **Most urgent information first:** counts and zone status sit above the shipment list, so the Supervisor sees problems before details.
+- **Status is never colour only:** every status has a text label; metric cards and stages also have an icon (⏱ delays, ⚠ open issues, 🌡 temperature, one emoji per stage).
+- **Consistent badges:** Delayed (amber), Issue / Not sent (red), Sending (blue), Sent to SAP (green).
+- **Zone status:** fill bar plus label: Normal (green), Nearly full (amber), Congested (red).
+- **Progress at a glance:** six-segment stage progress bar on Record and on each shipment row.
+- **Role colour:** Operator blue, Supervisor teal, Manager pink, so the presenter and audience always know which view is shown.
+- **Honest numbers:** Dashboard values are labelled as estimates from fictional data.
+
+Visual details (colours, fonts, spacing, motion) are documented in `design.md`.
+
+## 5. Product limitations
+
+The two-minute demo path is in the README; it follows the success criteria in 1.7. The prototype states its limits openly: fictional data, local-only state, simulated SAP, simulated roles, simulated scanning and illustrative operational estimates. Any real product would require further user research, a security architecture, validated interfaces, integration design and Quality/IT review.
