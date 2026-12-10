@@ -6,6 +6,7 @@ const config: StorybookConfig = {
 };
 
 export default config;
+/* 
 # TrackIt — Storybook
 
 ESCP Business School | Digital Transformation 2026/27
