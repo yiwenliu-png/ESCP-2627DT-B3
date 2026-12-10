@@ -486,5 +486,6 @@ Live prototype:
 https://yiwenliu-png.github.io/ESCP-2627DT-B3/
 
 Repository:
-https://github.com/yiwenliu-png/ESCP-2627DT-B3
+https://github.com/yiwenliu-png/ESCP-2627DT-B3 
+*/
 
