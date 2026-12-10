@@ -89,7 +89,7 @@ Quality Assurance and IT must be involved before any real-world use, to decide w
 | **2. Improve visibility** | Monitor workspace: current stage and waiting time per shipment; Delayed status after more than 4 hours |
 | **3. Make issues visible until resolved** | Five issue categories; open issues stay visible until they are resolved with a required note from the shipment detail in Monitor |
 | **4. Support capacity and flow planning** | Fill estimates and status for Inbound, Storage and Outbound zones |
-| **5. Support efficiency measurement** | Dashboard (Today / 7 days): average waiting hours by stage, issues by category, seven-day trend, longest-wait insight |
+| **5. Support efficiency measurement** | Dashboard: activity count for Today or 7 days, average waiting hours by stage, issues by category, seven-day trend, longest-wait insight |
 | **6. Respect existing systems** | Simulated SAP handover with Sent / Not sent · Retry states; SAP remains the official system of record |
 
 > These are expected benefits, not demonstrated outcomes. All values in the prototype are fictional operational estimates.
@@ -126,91 +126,166 @@ Quality Assurance and IT must be involved before any real-world use, to decide w
 
 ## 2. Scope
 
+The scope is the implemented React/Vite prototype in `prototype/` (`prototype/src/main.tsx`). Everything below describes what the prototype actually does.
+
 ### 2.1 In scope
 
-The scope is the implemented React/Vite prototype in \`prototype/\`. It demonstrates a fictional warehouse workflow through four workspaces and three presentation roles.
+- **Data:** eight fictional shipments, `SHP-1040` to `SHP-1047`; `SHP-1042` is the presentation example.
+- **Roles:** Operator, Supervisor and Manager, switched with a presentation selector (not authentication).
+- **Workspaces:** Record, Monitor (with Shipment detail), Dashboard and SAP.
+- **Workflow:** six shipment stages, from Received to Dispatched, with waiting time, Delayed status and zone fill levels.
+- **Issues:** reporting in five categories and resolution with a required note.
+- **Simulations:** QR scan, SAP connection, and browser-local storage with Reset.
+- **Layout:** responsive and mobile-first; presentation target 390 × 844.
 
-- Eight fictional shipments, \`SHP-1040\` to \`SHP-1047\`, with fictional product metadata and optional temperature labels; \`SHP-1042\` is the presentation example.
-- Three presentation roles: Operator, Supervisor and Manager. The selector changes the default workspace; it is not authentication or access control.
-- Four workspaces: Record, Monitor, Dashboard and SAP.
-- Six shipment stages: Received, Awaiting sampling, Sample taken, Stored, Picked and Dispatched.
-- A suggested next stage with confirmation warnings when the user repeats a stage, skips a stage or moves backward; Dispatched shipments are terminal.
-- Waiting time derived from the latest stage event and a Delayed state after more than four hours, except for Dispatched shipments.
-- Area mapping and fictional fill estimates for Inbound, Storage and Outbound zones. The prototype uses capacities of 12, 12 and 10 and labels zones Normal, Nearly full or Congested.
-- Issue categories: Damaged packaging, Missing/unreadable label, Temperature concern, Documentation mismatch and Other.
-- Multiple issues per shipment, with open issues derived from issue events that do not yet have a matching resolution event.
-- Shipment detail with current stage, waiting time, issue list, synchronisation labels and an event timeline.
-- Issue resolution with a required follow-up note.
-- Monitor search by shipment or product, stage filtering, Delayed only and Issues only filters.
-- Simulated QR scan with a short scanning state that identifies \`SHP-1042\`.
-- Simulated SAP connection with Connected/Offline state, Sending, Sent to SAP and Not sent · Retry states, counts and a retry-all action.
-- Manager Dashboard with Today/7 days selection, stage waiting-time charts, issue-category charts, a seven-day activity trend and a rule-based longest-wait insight.
-- Browser \`localStorage\` persistence under \`trackit-functional-v3\`, plus Reset to restore the fictional seed data.
-- Responsive mobile-first layout, CSS bar charts and lightweight interaction feedback.
+The detailed rules are in 2.4.
 
 ### 2.2 Out of scope
 
-- Real SAP, WMS, QR/barcode camera scanning or other API integration.
-- Real authentication, authorisation, company single sign-on or enforced role permissions.
+- Real SAP, WMS, camera QR/barcode scanning or any other API integration.
+- Real authentication, authorisation, single sign-on or enforced role permissions.
 - Real shipment, product, patient, batch, inventory or quality data.
 - Official GMP/GDP records, release decisions, validated sampling records or inventory updates.
-- Backend services, database storage, multi-user synchronisation, server-side audit trail or notifications.
-- Production security, compliance validation, deployment or operational support.
+- Backend, database, multi-user synchronisation, server-side audit trail or notifications.
+- Production security, compliance validation or operational support.
 - Advanced charting, exports or validated KPI calculations.
 - Any claim that the prototype improves real warehouse performance.
 
-## 3. Functional requirements
+### 2.3 User stories and functional requirements
 
-### F1 — Role and workspace navigation
+Screen IDs refer to section 4.2.
 
-The header role selector supports Operator, Supervisor and Manager. Selecting a role opens its presentation workspace: Record, Monitor or Dashboard. The role selector is a demo control and does not authenticate a user or enforce permissions. All four workspaces remain available through the bottom navigation.
+| # | User story | Functional requirements | Screens |
+|---|---|---|---|
+| US1 | As an **Operator**, I want to identify a shipment quickly, so that I record progress on the right one. | Select a shipment from a list, or use the simulated scan, which shows "Scanning…" and selects `SHP-1042`. | S1 |
+| US2 | As an **Operator**, I want to record the next stage in a few taps, so that progress is captured when it happens. | The next stage is preselected and marked "Suggested next". Repeating, skipping or reversing a stage asks for confirmation. A Dispatched shipment cannot get a new stage. | S1 |
+| US3 | As an **Operator**, I want to report a problem with a shipment, so that it is followed up. | Choose one of five categories; the description is optional except for "Other". New issues are added without overwriting earlier events. | S1 |
+| US4 | As a **Supervisor**, I want to see which shipments are delayed or have open issues, so that I know where to act. | Monitor shows counts, zone fill levels and a shipment list with Delayed, Issue and SAP badges; search and filters narrow the list. | S2 |
+| US5 | As a **Supervisor**, I want to see a shipment's history and resolve its issues, so that nothing stays open. | Detail shows current stage, waiting time, open issues and a timeline. "Mark as resolved" requires a follow-up note. | S3 |
+| US6 | As a **Manager**, I want simple indicators, so that I can spot bottlenecks. | Dashboard shows activity count (Today / 7 days), delayed, open issues, shipments, three charts and an insight naming the stage with the longest average wait. | S4 |
+| US7 | As a **Supervisor or Manager**, I want to know what has reached SAP, so that records do not conflict. | Every event has a sync state. Offline events stay "Not sent · Retry"; Retry works only when connected. | S5, S2, S3 |
 
-### F2 — Record a shipment stage
+**Acceptance criteria (Given / When / Then)**
 
-The Operator can select a fictional shipment, choose a stage and save a stage event. The app preselects the next stage after a shipment is selected. Repeating the current stage or choosing a non-sequential stage requires confirmation. A Dispatched shipment cannot receive another stage event. The simulated scan briefly shows a scanning state and selects \`SHP-1042\`.
+- **US2:** *Given* `SHP-1042` is at "Awaiting sampling", *when* the Operator saves "Sample taken", *then* the shipment's current stage becomes "Sample taken", its waiting time restarts at 0 h, and a message confirms the save.
+- **US2:** *Given* a shipment is Dispatched, *when* the Operator tries to save a stage, *then* nothing is saved and a message says Dispatched shipments are complete.
+- **US3:** *Given* the category "Other" is selected and the description is empty, *when* the Operator selects "Report issue", *then* nothing is saved and the app asks for a description.
+- **US4:** *Given* a shipment has waited more than 4 hours and is not Dispatched, *when* the Supervisor opens Monitor, *then* the shipment shows a "Delayed" badge and is counted in "Delayed after 4 h".
+- **US5:** *Given* an open issue, *when* the Supervisor selects "Mark as resolved" with an empty note, *then* the issue stays open and the app asks for a note.
+- **US7:** *Given* "Simulate SAP offline" is on, *when* a new activity is saved, *then* it shows "Not sent · Retry"; *when* offline is switched off and Retry is selected, *then* it shows "Sending…" and then "Sent to SAP" after about one second.
 
-When SAP simulation is online, the new event starts as Sending and becomes Sent to SAP after approximately one second. When offline, it is saved locally with a Not sent · Retry state.
+### 2.4 Detailed functional specifications
 
-### F3 — Derive operational status
+**F1 — Role and workspace navigation.** The header role selector offers Operator, Supervisor and Manager. Choosing a role switches to its home workspace (Record, Monitor or Dashboard) and its accent colour. All four workspaces stay reachable from the bottom navigation. The app always opens as Operator on Record.
 
-The app derives the current stage from the latest stage event. Waiting time is calculated from that event until the current time. A shipment is Delayed when waiting time is greater than four hours and the current stage is not Dispatched.
+**F2 — Record a stage.** The app derives the next stage from the latest stage event and preselects it. Saving creates a stage event with the time, the current role and a sync state. Confirmation dialogs appear for a repeated, skipped or backward stage.
 
-The current stage also determines the displayed area: Received, Awaiting sampling and Sample taken map to Inbound; Stored maps to Storage; Picked and Dispatched map to Outbound.
+**F3 — Derived status.** Current stage = latest stage event. Waiting time = now minus that event; the screen refreshes every minute. Delayed = waiting time over 4 hours and stage not Dispatched. Area: Received, Awaiting sampling and Sample taken → Inbound; Stored → Storage; Picked and Dispatched → Outbound. Zone capacities are fictional: Inbound 12, Storage 12, Outbound 10. A zone is Normal below 75 %, Nearly full from 75 % and Congested from 90 %.
 
-### F4 — Report and resolve issues
+**F4 — Issues.** Categories: Damaged packaging, Missing/unreadable label, Temperature concern, Documentation mismatch, Other. A shipment can have several issues. An issue stays open until a resolution event with the same issue ID exists. Issue and resolution events also carry the role and sync state.
 
-The Operator can add an issue to the selected shipment using one of five categories and an optional description. Other requires a description. New issues are appended and do not overwrite existing events.
+**F5 — Monitor.** Metrics: Delayed after 4 h, Open issues, Inbound fill (x/12), Outbound fill (x/10). Zone cards for Inbound, Storage and Outbound. Filters: search (case-insensitive, on shipment ID or product), stage, "Delayed only" and "Issues only". When no shipment matches, an empty state offers "Clear filters".
 
-The Supervisor can resolve an open issue by adding a follow-up note. An issue is considered open until a matching resolution event exists. Issue and resolution events also carry the current role and SAP synchronisation state.
+**F6 — Dashboard.** All values are fictional estimates from the local events:
+- *Activities:* number of events in the selected period (Today or 7 days). The period toggle affects this metric only.
+- *7-day activity trend:* events per day over the last seven days.
+- *Average waiting hours by stage:* for each stage, the average time elapsed since its recorded events. This is an illustrative estimate, not the measured time spent in each stage.
+- *Issues by category:* all reported issues, open and resolved.
+- *Insight:* names the stage with the highest value in the waiting-hours chart.
 
-### F5 — Monitor shipment flow
+**F7 — Simulated SAP.** Online: a new event is "Sending…" and becomes "Sent to SAP" after about one second. Offline: it is "Not sent · Retry". Retry and Retry all are blocked while offline. No request leaves the browser.
 
-The Monitor workspace displays delay and open-issue counts, inbound/outbound fill metrics and zone cards for Inbound, Storage and Outbound. It supports search by shipment or product, stage filtering, Delayed only and Issues only filters.
+**F8 — Persistence and reset.** Shipments and events are saved in browser `localStorage` under the key `trackit-functional-v3`. Reset restores the seed data and selects `SHP-1042`. Seed timestamps are generated relative to the moment the data is created.
 
-A matching shipment opens in detail with current stage, waiting time, issue status, event history and synchronisation labels. The Supervisor can resolve an open issue from this detail view with a required note.
+### 2.5 Content requirements
 
-### F6 — Dashboard analytics
+- **Shipment content:** ID, fictional product name (for example "Product C · vials"), optional temperature label (`2–8 °C`), event history.
+- **Event content:** type (stage, issue or resolution), stage or category, optional description or note, time, role, sync state.
+- **Fixed wording:** stage names, issue categories, status labels (Delayed, Open, Resolved, Sending…, Sent to SAP, Not sent · Retry, Connected, Offline, Normal, Nearly full, Congested).
+- **Feedback messages:** a short message (toast) confirms every action or explains why it was blocked, for example "Activity recorded · Sending to SAP…" or "Please describe the issue."
+- **Disclaimers:** the header pill "Prototype · fictional data", the footer "Simulated SAP · no real connection · operational estimates only", and the Dashboard footnote "Operational estimates from fictional data. Not validated metrics."
 
-The Dashboard calculates fictional operational estimates from the local event data. It supports Today and 7 days periods and displays stage waiting-time averages, issue counts by category, a seven-day activity trend and an insight identifying the stage with the longest average wait.
+## 3. Structure
 
-The charts are lightweight CSS bars. The values are illustrative prototype metrics, not validated KPI calculations.
+### 3.1 Information architecture
 
-### F7 — Simulated SAP
+TrackIt is organised around **shipments** and their **events**. Every screen reads the same shared data, so a change on one screen appears on all the others.
 
-The SAP workspace shows Connected or Offline state, imported shipment count, Sent count, Sending count and Not sent count. Offline mode causes newly created stage, issue and resolution events to remain failed and Not sent · Retry. Retry is blocked while offline.
+```text
+Shipment (SHP-1040 … SHP-1047)
+├── product, temperature label
+└── events (in time order)
+    ├── stage event       → current stage, waiting time, Delayed, zone
+    ├── issue event       → open issue (until resolved)
+    └── resolution event  → closes one issue, with a note
+        each event: time · role · SAP sync state
+```
 
-When connected, retry changes a failed event to Sending and then Sent after approximately one second. No request is sent to SAP or any external service.
+| Workspace | Main question it answers | Main role |
+|---|---|---|
+| Record | "What happened to this shipment?" | Operator |
+| Monitor (+ Shipment detail) | "What is waiting, delayed, congested or blocked?" | Supervisor |
+| Dashboard | "Where are we losing time?" | Manager |
+| SAP | "What has reached SAP, and what has not?" | All |
 
-### F8 — Persistence and reset
+### 3.2 Interaction design: main flows
 
-The current shipment and event state is saved in browser \`localStorage\` under \`trackit-functional-v3\`. Reset restores the original fictional seed data, removes the saved state and returns the selected shipment to \`SHP-1042\`.
+**Flow A — Record a stage (Operator)**
+1. Select a shipment, or select "Simulate scan shipment".
+2. The suggested next stage is preselected; change it if needed.
+3. Select "Save activity". If the stage is repeated, skipped or backward, confirm or cancel.
+4. A message confirms the save; the event appears in Monitor, the Dashboard and the SAP outbox.
 
-## 4. Presentation acceptance path
+**Flow B — Report and resolve an issue (Operator → Supervisor)**
+1. On Record, choose a category, add a description if needed, select "Report issue".
+2. The Supervisor opens Monitor (optionally "Issues only") and selects the shipment.
+3. In Shipment detail, they write a follow-up note and select "Mark as resolved".
+4. The issue changes to "Resolved"; the timeline shows "Issue resolved" with the note.
 
-The README is the source for the two-minute demo. The acceptance path is:
+**Flow C — SAP offline and retry**
+1. On SAP, switch on "Simulate SAP offline".
+2. Any new event is saved locally as "Not sent · Retry".
+3. Switch offline off and select "Retry" (one event) or "Retry all failed events".
+4. The event shows "Sending…", then "Sent to SAP".
 
-\`Operator → Record → simulate scan or select SHP-1042 → Sample taken → Save activity → report an issue → Supervisor → Monitor → open SHP-1042 → resolve with note → SAP offline → save another event → Not sent · Retry → reconnect → Retry → Sent to SAP → Manager Dashboard updates\`
+**Flow D — Review indicators (Manager)**
+1. Switch the role to Manager; the Dashboard opens.
+2. Choose Today or 7 days for the activity count.
+3. Read the charts and the insight.
 
-## 5. Product limitations
+### 3.3 Feedback and error handling
 
-The prototype intentionally communicates its limits: fictional data, local-only state, simulated SAP, simulated roles, simulated scanning and operational estimates. Any real product would require user research, security architecture, validated interfaces, integration design and Quality/IT review.
+| Situation | App behaviour |
+|---|---|
+| Any successful action | Short confirmation message (about 3 seconds) |
+| Stage repeated, skipped or backward | Confirmation dialog; cancel keeps everything unchanged |
+| Shipment already Dispatched | Stage buttons disabled; save blocked with a message |
+| "Other" issue without description | Not saved; message asks for a description |
+| Resolve without a note | Not resolved; message asks for a note |
+| Retry while SAP is offline | Blocked; message says the item remains Not sent |
+| No shipment matches the filters | Empty state with "Clear filters" |
+
+## 4. Skeleton
+
+### 4.1 Navigation design
+
+- **Header (always visible):** TrackIt logo and name, "Prototype · fictional data" pill, current role label, role selector, Reset. On small screens the pill and role label are hidden.
+- **Bottom navigation (always visible):** 📝 Record, 👁 Monitor, 📊 Dashboard, 🔗 SAP. The active tab uses the role's accent colour.
+- **Drill-down:** Monitor → select a shipment row → Shipment detail → "← Back to Monitor". Selecting any bottom tab also closes the detail view.
+- **Role switch:** changing the role jumps to that role's home workspace; other tabs remain available.
+
+### 4.2 Interface design: screen layouts
+
+Each screen starts with a small coloured label, a title and one line of explanation, followed by the content below, from top to bottom.
+
+**S1 — Record** ("Operator workspace" · "Record activity")
+1. Shipment selector
+2. Shipment card: stage icon, ID, product, temperature badge, "current stage · waiting x h"
+3. "Simulate scan shipment" button
+4. "Choose next stage": progress bar and six stage tiles (the suggested one marked "Suggested next")
+5. "Save activity" (main button)
+6. "Report an issue": category chips, description field, "Report issue"
+
+**S2 — Monitor** ("Supervisor workspace" · "Monitor shipments")
+1. Four metric cards: Delayed after 4 h, Open issues, Inbound fill, Outbound fill
+2. Three zone cards with fill bar and label: Inbound, Storage,
