@@ -6,31 +6,123 @@
 
 ## 1. Strategy
 
-### 1.1 Product concept
+### 1.1 Product concept and positioning
 
-TrackIt gives internal pharmaceutical warehouse teams a shared operational view of fictional shipments.
+**TrackIt** is a mobile-first web app that gives internal pharmaceutical warehouse teams one shared operational view of shipments. It helps teams **record** shipment activity, **monitor** delays, congestion and open issues, and **analyse** where time is lost.
 
 The prototype demonstrates one connected journey:
 
 `Record activity → Monitor shipment flow → Resolve an issue → Review dashboard metrics`
 
-SAP is part of the concept but is simulated locally. No API, external service or real data is used.
+TrackIt is positioned as a **lightweight operational layer** next to SAP and the Warehouse Management System (WMS), not as a replacement for them. In the prototype, the SAP connection is **simulated locally** to show how events would be handed over (Sending, Sent to SAP, Not sent · Retry). No real SAP connection, API or real data is used.
 
-### 1.2 Problem
+| TrackIt aims to | TrackIt does not aim to |
+|---|---|
+| Digitalise simple operational activity recording | Replace SAP, a WMS or official batch traceability |
+| Make waiting times, delays and congestion visible | Manage product release or quarantine decisions |
+| Make issues visible until they are resolved | Replace mandatory GMP/GDP documentation |
+| Turn activity data into simple efficiency indicators | Modify regulated inventory or quality records |
 
-Warehouse teams can lose time when operational activities, delays and issues are recorded manually or are difficult to see together. TrackIt explores whether a simple operational layer could make workflow progress, waiting time, congestion and open issues easier to discuss.
+### 1.2 Problem statement
 
-This is a prototype hypothesis, not a validated research conclusion.
+Pharmaceutical warehouses work in a strictly regulated environment (GxP: GMP and GDP), where product quality, data integrity and patient safety come first. Official records sit in validated systems such as SAP and the WMS. However, day-to-day operational information is often recorded later, on paper, verbally or in several places. Our interviews (see `evidence.md`) point to six recurring problems:
 
-### 1.3 Users and roles
+1. **Manual, delayed recording:** shipment progress is noted after the fact or in several places.
+2. **Limited visibility:** supervisors discover delays and blocked shipments by asking colleagues.
+3. **Issues get lost:** problems such as damaged packaging are communicated verbally, without structured follow-up.
+4. **Hard to measure efficiency:** managers consolidate reports manually, so waiting times and bottlenecks are difficult to quantify.
+5. **Congestion is noticed too late:** receiving and dispatch areas can become overcrowded without warning.
+6. **Unclear system boundaries:** it is not always clear what has reached SAP or the WMS, which creates a risk of conflicting records.
 
-| Role | Prototype view | Main task |
+**Core problem:** warehouse teams lack structured, easily accessible operational data to follow daily workflows, act on delays and issues, and plan capacity, while regulation makes digital change harder.
+
+> This is a prototype hypothesis based on a small number of interviews, not a validated research conclusion.
+
+### 1.3 Users and personas
+
+TrackIt has three user roles. In the prototype, a role selector opens the matching workspace for the presentation; it is not authentication.
+
+| Role | Main need | Prototype workspace |
 |---|---|---|
-| Operator | Record | Record the next shipment stage and report an issue |
-| Supervisor | Monitor | Find delays, inspect history and resolve issues |
-| Manager | Dashboard | Review fictional operational estimates and trends |
+| Warehouse Operator | Record progress and report issues quickly | Record |
+| Warehouse Supervisor | See delays, congestion and open issues in one place | Monitor |
+| Warehouse Manager | Understand waiting times, issue trends and bottlenecks | Dashboard |
 
-The role selector changes the view for the presentation. It is not authentication. There are no accounts, passwords or protected routes.
+**Persona 1: Warehouse Operator**
+Works on the warehouse floor receiving, sampling, storing, picking and dispatching goods.
+- *Goals:* complete tasks quickly, record activities accurately, follow quality procedures.
+- *Pain points:* repetitive manual documentation; the same information recorded in several places; no simple way to report a problem.
+- *Needs from TrackIt:* identify a shipment quickly (simulated QR scan), record the next stage in a few taps, and report an issue from a fixed list of categories.
+
+**Persona 2: Warehouse Supervisor**
+Coordinates daily operations and the team.
+- *Goals:* keep inbound and outbound flows moving, react to delays before they become disruptions, make sure issues are followed up.
+- *Pain points:* no central overview; time lost collecting information from colleagues; unexpected congestion.
+- *Needs from TrackIt:* a live list of shipments with Delayed and Issue badges, zone fill levels (Normal, Nearly full, Congested), search and filters, and a way to resolve issues with a follow-up note.
+
+**Persona 3: Warehouse Manager**
+Responsible for warehouse performance, capacity and process improvement.
+- *Goals:* improve efficiency, plan capacity and resources, base decisions on data, stay compliant.
+- *Pain points:* little measurable performance data; manual reporting; recurring bottlenecks that are hard to prove.
+- *Needs from TrackIt:* a dashboard with average waiting hours by stage, issues by category, a seven-day activity trend and an insight that names the slowest stage.
+
+### 1.4 Stakeholders
+
+| Stakeholder | Interest |
+|---|---|
+| Operators, Supervisors, Managers | Main users (see 1.3) |
+| Quality Assurance / GxP compliance | Data integrity; no impact on regulated quality records |
+| IT and SAP/WMS owners | Compatibility with existing systems and integration rules |
+| Cybersecurity / Data protection | Access control, protection of business data, GDPR |
+| Supply chain and logistics | Inbound/outbound planning and delivery scheduling |
+| Senior management | Business value, costs and investment priorities |
+
+Quality Assurance and IT must be involved before any real-world use, to decide whether TrackIt's intended use requires validation, security or compliance measures.
+
+### 1.5 Product objectives and business goal
+
+**Business goal:** improve operational efficiency and capacity planning in internal pharmaceutical warehouses by making workflow information easier to record, see and analyse, without compromising product safety or regulatory compliance.
+
+| Objective | How the prototype demonstrates it |
+|---|---|
+| **1. Simplify activity recording** | Record workspace: simulated scan, suggested next stage, warnings when a stage is repeated, skipped or reversed |
+| **2. Improve visibility** | Monitor workspace: current stage and waiting time per shipment; Delayed status after more than 4 hours |
+| **3. Make issues visible until resolved** | Five issue categories; open issues stay visible until they are resolved with a required note from the shipment detail in Monitor |
+| **4. Support capacity and flow planning** | Fill estimates and status for Inbound, Storage and Outbound zones |
+| **5. Support efficiency measurement** | Dashboard (Today / 7 days): average waiting hours by stage, issues by category, seven-day trend, longest-wait insight |
+| **6. Respect existing systems** | Simulated SAP handover with Sent / Not sent · Retry states; SAP remains the official system of record |
+
+> These are expected benefits, not demonstrated outcomes. All values in the prototype are fictional operational estimates.
+
+### 1.6 Value proposition
+
+**TrackIt turns scattered warehouse activity into a shared, measurable view of shipment flow, so teams can act on delays, issues and congestion earlier, while SAP and the WMS stay the official record.**
+
+- **Operators:** faster recording and simpler issue reporting.
+- **Supervisors:** one place to see what is waiting, delayed, congested or blocked.
+- **Managers:** simple indicators to identify bottlenecks and support capacity planning.
+- **The organisation:** digital improvement designed around GxP boundaries instead of against them.
+
+### 1.7 Constraints and success criteria
+
+**Constraints**
+- **Regulatory:** TrackIt must not replace or modify official GMP/GDP, batch, inventory or quality records, and must not influence release or quarantine decisions. Any real deployment would need a computerised-system validation assessment.
+- **Data integrity and security:** a real product would need authentication, role-based permissions, an audit trail and GDPR-compliant data handling. None of these exist in the prototype.
+- **Systems:** TrackIt complements SAP and the WMS; any real integration would require IT, Quality and security review.
+- **Prototype limits:** fictional data only, browser-local storage, simulated roles, simulated QR scanning and simulated SAP; no APIs and no real company data.
+
+**Success criteria for the prototype**
+- An Operator records a stage and reports an issue for a shipment (`SHP-1042`).
+- The activity and the open issue appear in the Supervisor's Monitor view, together with delays and zone congestion.
+- The Supervisor resolves the issue with a follow-up note.
+- With SAP set offline, a new event shows **Not sent · Retry** and becomes **Sent to SAP** after reconnecting.
+- The Manager Dashboard updates its indicators from the same data.
+- The app stays clearly separated from regulated records and states its limits.
+
+**Success criteria for a real product (to validate later)**
+- Operators find recording faster than their current method.
+- Supervisors find delays and open issues sooner.
+- Managers find the indicators useful for capacity and resource decisions.
 
 ## 2. Scope
 
